@@ -1,0 +1,213 @@
+Deplyoment:
+    just me speaking casually, with not presentation
+    <Ignore> ...
+
+
+Vritual Machine Presentation
+1- the problem:
+    Imagine a company has one powerful physical server, but it needs:
+        - One machine running Ubuntu.
+        - Another running Windows Server.
+        - Another hosting a database.
+        - Another used for testing applications.
+    
+    Does the company need four physical computers?
+        --> No
+    
+    Virtualization is the technology that allows us to create virtual versions of computing resources, such as:
+        - Computers (Virtual Machines).
+        - Operating systems.
+        - Storage.
+        - Networks.
+
+
+2- What exactly is a Virtual Machine?
+    A Virtual Machine (VM) is a software-based computer that has virtualized hardware resources.
+    
+    A VM has its own:
+    - Virtual CPU (vCPU).
+    - RAM.
+    - Virtual hard disk.
+    - Network interface.
+    - Operating system.
+    For example, you can run Ubuntu inside a VM on a Windows computer.
+    
+    The Ubuntu VM behaves like a separate computer. You can install software, configure networking, 
+    run applications and even break the operating system without directly damaging your host OS.
+    
+    Important concept: A VM is isolated from the host and other VMs, although they share physical resources.
+
+
+
+3. How does virtualization work?
+
+    A. Host machine
+    The physical computer that provides the actual hardware resources.
+    
+    For example:
+    - 16 GB physical RAM.
+    - 8 CPU cores.
+    - 500 GB SSD.
+    B. Guest machine
+    The virtual computer running inside the host.
+    
+    For example:
+    - Ubuntu VM with 4 GB RAM.
+    - Debian VM with 2 GB RAM.
+    - Windows VM with 4 GB RAM.
+    C. Hypervisor
+    
+    <IMAGE HERE>    
+    
+    
+    The hypervisor is the software responsible for creating and managing virtual machines.
+    
+    It allocates physical resources to VMs and manages their execution.
+    
+    There are two main types:
+    Type	Description	Examples
+    Type 1	Runs directly on physical hardware	VMware ESXi, Microsoft Hyper-V, Xen
+    Type 2	Runs on top of an existing operating system	VirtualBox, VMware Workstation
+    
+    Explain the difference simply:
+    - Type 1: Hardware → Hypervisor → Virtual Machines.
+    - Type 2: Hardware → Host OS → Hypervisor → Virtual Machines.
+
+
+
+
+
+
+4. Why do we need Virtual Machines?
+    This is where you should explain the actual purpose of virtualization.
+
+    1. Better hardware utilization
+    Instead of purchasing multiple physical servers, organizations can run multiple VMs on one powerful server.
+    <IMAGE HERE>    
+    
+    2. Isolation
+    Each VM has its own environment. Problems in one VM are generally isolated from other VMs.
+    <IMAGE HERE>    
+    
+    3. Testing and experimentation
+    Developers can test software on different operating systems without purchasing additional computers.
+    <IMAGE HERE>    
+    
+    4. Snapshots and recovery
+    You can save a VM's state and return to a previous snapshot when something goes wrong.
+    <IMAGE HERE>    
+    
+    
+    5. Scalability
+    Organizations can provision additional virtual machines when they need more computing capacity.
+    <IMAGE HERE>    
+
+
+
+
+
+5. Why are Virtual Machines important in DevOps?
+
+    DevOps is about automating software development, testing, deployment and infrastructure management.
+    Virtual machines provide environments where these activities can happen.
+
+    1- Cloud
+    This is probably the most important connection.
+    <IMAGE HERE>
+
+    When you create a virtual server on platforms such as:
+    - Amazon Web Services (AWS).
+    - Microsoft Azure.
+    - Google Cloud (GCP).
+    You are often provisioning a VM or VM-like compute instance.
+    
+    For example, AWS EC2 allows you to rent computing capacity without buying physical servers.
+    
+    You choose:
+    - CPU capacity.
+    - RAM.
+    - Storage.
+    - Operating system.
+    - Network configuration.
+    The cloud provider manages the underlying physical infrastructure.
+    5. Monitoring and infrastructure management
+    DevOps engineers need to monitor the resources their applications consume.
+    
+    For example:
+    - CPU usage.
+    - RAM usage.
+    - Disk space.
+    - Network traffic.
+    - VM availability.
+    Tools such as Prometheus and Grafana can help monitor infrastructure and visualize its performance.
+
+
+    2-Development and testing environments
+
+    Developers need environments that resemble production.
+    
+    For example:
+    - Developer works on Ubuntu.
+    - Testing happens on another Ubuntu VM.
+    - Production runs on a Linux cloud VM.
+    This helps identify environment-related problems before deployment. 
+
+
+    3- CI/CD pipelines
+    A CI/CD pipeline needs infrastructure to execute its jobs.
+    
+    A VM can host:
+    - Jenkins.
+    - GitLab Runner.
+    - Build tools.
+    - Automated testing environments.
+    
+    
+    <IMAGE HERE>
+
+    4- Monitoring and infrastructure management
+    DevOps engineers need to monitor the resources their applications consume.
+
+    For example:
+    - CPU usage.
+    - RAM usage.
+    - Disk space.
+    - Network traffic.
+    - VM availability.
+    Tools such as Prometheus and Grafana can help monitor infrastructure and visualize its performance
+
+
+    5- Infrastructure as Code (IaC)
+    DevOps engineers don't want to manually create and configure every server.
+    
+    They use tools such as:
+    - Terraform.
+    - Ansible.
+    - Vagrant.
+    These tools help automate infrastructure provisioning and configuration.
+    
+    For example, Terraform can create virtual machines in a cloud provider, while Ansible can configure those machines.
+    
+
+
+
+6. Virtual Machines vs Containers
+
+
+    Virtual Machines	        Containers
+        Virtualize hardware	        Isolate applications using OS-level features
+        Each VM has its own         guest OS	Containers share the host kernel
+        Generally heavier	        Generally lightweight
+    
+    Usually slower to start	Usually faster to start
+    Strong OS-level separation	Process-level isolation
+    
+    Examples:
+        - Virtual Machines: VirtualBox, VMware, KVM.
+        - Containers: Docker, Podman.
+    
+    The important distinction:
+    
+    A VM virtualizes a computer. A container packages and isolates an application and its dependencies.
+    They are not necessarily competitors. They are frequently used together: cloud VMs run container workloads.
+    

@@ -1,0 +1,52 @@
+whats deployment?
+
+deplyoment is the process of making an application available in an envoroment where people and other systems can access it!
+
+the problem when you developed an pplication, its running wll on your computer:
+    every depeendecy that you are using is working well
+    but the thing is that your app is running on your computer, and other cant access it
+    you need to deploy your application
+
+
+how to deploy:
+    1- development: write and test your code locally
+    2- build and package: prepare the application and its dependencies
+    3- deployment: put the application on a sevrer
+    4- production: users access the app over the internet
+
+==> deployment is copying yoour files in another computer, you must prepare an enviroment capabla of running your application
+
+2- whats a server?
+    is just a computer that has linux installed on it 
+    you identify the location of your pc using IP address, and send a request to that PC, and the port of every service
+
+    browser send requests
+    serve receieves the request, process it 
+    the server sends back the a response
+    your browser displayes on yor screen!!
+
+   --> think of a server as a computer that awaits for you requests and sends back responses immediatly after!
+
+    server can be anything:
+        physical machine
+        virutla machine
+        your Personal Computer 
+        a cluod isntance for ex! 
+
+
+3- how does a sevrer work?
+    user types a URL: htp/youtu..
+    DNS translates that URL to an IP address
+    send request to that IP address
+    server process and sends backa a response! 
+
+
+4- the problem with deployment!
+
+
+        
+
+
+
+
+

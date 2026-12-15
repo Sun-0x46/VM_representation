@@ -92,8 +92,15 @@ how to deploy:
 
 
 6- CLOUD:
-    
+    where are you going to need cloud instead of local PC:
+        - huge programs, AI agents, netflix, huge database, huge clients, need to handle the requests and responses faster
+        - when you need elastic computer power
+        easy managments of the hardware: peak hours, events and so on! 
+        
+        political constrains! 
+        AI agents run entirely on cloud! this why we are in dire need to more datacenters and cloud infrastructure! 
 
+        
 
         
 

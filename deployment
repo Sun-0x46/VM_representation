@@ -3,18 +3,21 @@ whats deployment?
 deplyoment is the process of making an application available in an envoroment where people and other systems can access it!
 
 the problem when you developed an pplication, its running wll on your computer:
-    every depeendecy that you are using is working well
+    every depeendecy that you are using is working well: package managers | security | compilicing tools 
     but the thing is that your app is running on your computer, and other cant access it
     you need to deploy your application
 
 
 how to deploy:
     1- development: write and test your code locally
-    2- build and package: prepare the application and its dependencies
+    2- build and package: prepare the application and its dependencies: 
     3- deployment: put the application on a sevrer
     4- production: users access the app over the internet
 
 ==> deployment is copying yoour files in another computer, you must prepare an enviroment capabla of running your application
+
+
+
 
 2- whats a server?
     is just a computer that has linux installed on it 
@@ -33,6 +36,9 @@ how to deploy:
         your Personal Computer 
         a cluod isntance for ex! 
 
+    --> exmaples of app: LLM, Netflix: lots of clients + lots of data
+
+
 
 3- how does a sevrer work?
     user types a URL: htp/youtu..
@@ -41,7 +47,52 @@ how to deploy:
     server process and sends backa a response! 
 
 
+
+
 4- the problem with deployment!
+    a- different operating systems
+    b- enviroment differences: working locally isnt the same as making work on a differnet server | differnt python versions, differnt compiling tools and so such... 
+    c- resources managments: cpu, ram, storage 
+    d- scalibilty: peak hours, events... 
+
+
+5- how do virtual machines solve these problems:
+    say that you working on ubuntu, and you want ot make sure that your app is working on a diffenrt distro or OS 
+    you cannot buy a new computer to test an app that will take you make  month or a week
+    the solution is to use the same computer! and create another vritual machine inside it! 
+
+
+    ==> it basically creates another operating system isnide your local operating system by virtualizing your hardware, i,e cpu, ram, storage...
+
+    start ups, that work  on a single app, can use their PC gamer and create 5 VMs to test their on their 5 OS! 
+    when it better to create a VM or a container
+    VM main purpose is to create it own kernel to isolate your working enviroment
+    say that you wanna test some drivers with your app, it better to do in an isolate enviroment: system control parametrs, low level networking 
+    shared kernel host isnt a safe place to do so! 
+
+    you are testing your code, that could be unsafe! so a VM with its hypervisor creates safe boundaries between your actual Kernel and the virtual one where you test you enviroment
+
+
+
+    container:
+        shared host kernel
+        very lightweight and fast
+        useful for small start ups where your only concern is to test dependencies and local integration
+        small overhead 
+
+
+    VM:
+        own guest with its own kernel
+        useful to create an isolated enviroment
+        Kenerl teaks, input/output operations 
+        sandbox enviroment
+
+
+
+
+
+6- CLOUD:
+    
 
 
         
